@@ -1,0 +1,30 @@
+{
+  "newDayAt": 5,
+  "meals": [
+    { "id": "breakfast", "label": "Breakfast", "from": 5 },
+    { "id": "lunch", "label": "Lunch", "from": 15 },
+    { "id": "dinner", "label": "Dinner", "from": 21 },
+    { "id": "treat", "label": "Treat" }
+  ],
+  "dishes": [
+    { "name": "Parotta", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": false, "saucy": false, "filling": true, "goesWith": "chicken gravy" },
+    { "name": "Biryani", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": false, "filling": true },
+    { "name": "Dosa", "cuisine": "Indian", "meals": ["breakfast", "dinner"], "spicy": false, "saucy": false, "filling": false },
+    { "name": "Chicken gravy", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": true, "filling": true, "goesWith": "parotta or dosa" },
+    { "name": "Mutton chukka", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": false, "filling": true, "goesWith": "parotta or rice", "note": "Also listed as mutton fry" },
+    { "name": "Beef fry", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": false, "filling": true, "goesWith": "parotta or rice" },
+    { "name": "Fish 65", "cuisine": "Indian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": false, "filling": false, "goesWith": "fried rice" },
+    { "name": "Beef bulgogi", "cuisine": "Asian", "meals": ["lunch", "dinner"], "spicy": false, "saucy": true, "filling": true, "goesWith": "plain rice" },
+    { "name": "Thai chicken curry", "cuisine": "Asian", "meals": ["lunch", "dinner"], "spicy": true, "saucy": true, "filling": true, "goesWith": "plain rice" },
+    { "name": "Fried rice", "cuisine": "Asian", "meals": ["lunch", "dinner"], "spicy": false, "saucy": false, "filling": true },
+    { "name": "Garlic fried rice", "cuisine": "Asian", "meals": ["breakfast", "lunch", "dinner"], "spicy": false, "saucy": false, "filling": true, "goesWith": "a fried egg" },
+    { "name": "Pizza", "cuisine": "Western", "meals": ["lunch", "dinner"], "spicy": false, "saucy": false, "filling": true },
+    { "name": "Fried chicken", "cuisine": "Western", "meals": ["lunch", "dinner"], "spicy": false, "saucy": false, "filling": true },
+    { "name": "Tuna sandwich", "cuisine": "Western", "meals": ["breakfast", "lunch", "dinner"], "spicy": false, "saucy": false, "filling": false, "note": "Try Subway" },
+    { "name": "English breakfast", "cuisine": "Western", "meals": ["breakfast"], "spicy": false, "saucy": false, "filling": true },
+    { "name": "Continental breakfast", "cuisine": "Western", "meals": ["breakfast"], "spicy": false, "saucy": false, "filling": false },
+    { "name": "Shawarma", "cuisine": "Arabic", "meals": ["lunch", "dinner"], "spicy": false, "saucy": false, "filling": false },
+    { "name": "Waffles", "cuisine": "Western", "meals": ["breakfast", "treat"], "spicy": false, "saucy": false, "filling": false },
+    { "name": "Ice cream", "cuisine": "Western", "meals": ["treat"], "spicy": false, "saucy": false, "filling": false }
+  ]
+}

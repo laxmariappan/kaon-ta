@@ -1,0 +1,89 @@
+@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  color-scheme: light;
+  --leaf: #14532f;
+  --leaf-light: #1e6a3d;
+  --rib: #b9d766;
+  --rice: #f8faf0;
+  --turmeric: #f7b718;
+  --chilli: #cf2f24;
+  --ink: #10261a;
+}
+
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* A banana leaf: a pale rib down the middle, veins running off it. */
+  background:
+    linear-gradient(90deg, transparent calc(50% - 3px), #3f8a4d calc(50% - 3px) calc(50% + 3px), transparent calc(50% + 3px)),
+    repeating-linear-gradient(68deg, transparent 0 21px, var(--leaf-light) 21px 23px) left / 50% 100% no-repeat,
+    repeating-linear-gradient(-68deg, transparent 0 21px, var(--leaf-light) 21px 23px) right / 50% 100% no-repeat,
+    var(--leaf);
+  color: var(--rice);
+  font: 500 17px/1.35 "Baloo 2", system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
+main {
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 18px;
+}
+
+h1, h2 { margin: 0; font-weight: 800; line-height: 1.02; text-wrap: balance; }
+h1 { font-size: clamp(32px, 9.6vw, 44px); text-align: center; background: var(--leaf); border-radius: 16px; padding: 6px 8px 2px; }
+
+button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--rib); outline-offset: 3px; }
+
+.chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chips button { min-height: 44px; padding: 4px 14px 2px; border-radius: 22px; background: #0c3a20; font-weight: 600; }
+.chips button[aria-pressed="true"] { background: var(--rib); color: var(--ink); }
+.chips.quiet { gap: 5px; }
+.chips.quiet button { padding-inline: 11px; font-size: 16px; }
+.chips.quiet button[aria-pressed="true"] { background: var(--rice); }
+.chips button:disabled { opacity: .45; cursor: default; }
+
+.plate { position: relative; align-self: center; width: min(88vw, 48dvh, 400px); min-width: 270px; }
+.pointer { overflow: visible; position: absolute; z-index: 1; top: -14px; left: 50%; width: 36px; margin-left: -18px; fill: var(--ink); stroke: var(--rice); stroke-width: 3; }
+#wheel { display: block; position: relative; width: 100%; aspect-ratio: 1; padding: 0; border-radius: 50%; background: var(--rice); box-shadow: 0 10px 0 #0b3119; }
+#wheel svg { display: block; width: 100%; }
+#disc text { font: 700 15px "Baloo 2", system-ui, sans-serif; text-anchor: middle; }
+.hub { position: absolute; inset: 0; margin: auto; width: 25%; height: 25%; display: grid; place-items: center; border-radius: 50%; background: var(--ink); color: var(--rice); border: 4px solid var(--rice); font-size: 20px; font-weight: 800; padding-top: 3px; }
+#wheel:active .hub { transform: scale(.94); }
+
+.actions { display: grid; gap: 10px; }
+.btn { min-height: 54px; padding: 8px 18px 5px; border-radius: 16px; background: var(--rice); color: var(--ink); font-size: 19px; font-weight: 700; }
+.btn.main { background: var(--turmeric); }
+.btn:active { transform: translateY(2px); }
+.link { min-height: 44px; justify-self: center; padding: 4px 14px; border-radius: 22px; background: var(--leaf); text-decoration: underline; text-underline-offset: 3px; }
+#problem { margin: 0; padding: 14px; border-radius: 14px; background: var(--rice); color: var(--ink); }
+
+dialog { width: min(100%, 460px); max-width: none; margin: auto auto 0; padding: 28px 20px calc(20px + env(safe-area-inset-bottom)); border: 0; border-radius: 28px 28px 0 0; background: var(--rice); color: var(--ink); text-align: center; }
+dialog::backdrop { background: #06190dcc; }
+dialog[open] { animation: rise .28s cubic-bezier(.2, .9, .3, 1); }
+@keyframes rise { from { transform: translateY(60px); opacity: 0; } }
+@media (min-width: 700px) { dialog { margin: auto; border-radius: 28px; } }
+dialog p { margin: 6px 0 0; }
+dialog h2 { font-size: clamp(38px, 11vw, 54px); color: var(--chilli); margin-top: 4px; outline: 0; }
+dialog h2.question { font-size: 32px; color: var(--ink); }
+dialog :focus-visible { outline-color: var(--leaf); }
+.stack { display: grid; gap: 10px; margin-top: 22px; }
+.stack .btn { background: #e1ebcf; }
+.stack .btn.main { background: var(--turmeric); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.stack .link { background: none; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

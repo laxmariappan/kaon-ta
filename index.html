@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kaon Ta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14532f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kaon Ta">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title">What are we eating?</h1>
+    <div class="chips" id="meals" role="group" aria-label="Meal"></div>
+    <div class="chips quiet" id="cuisines" role="group" aria-label="Cuisine"></div>
+  </header>
+
+  <div class="plate">
+    <svg class="pointer" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 45 3 14a18 18 0 1 1 34 0Z"/></svg>
+    <button id="wheel" type="button" aria-label="Spin the wheel">
+      <svg viewBox="-160 -160 320 320" aria-hidden="true"><g id="disc"></g></svg>
+      <span class="hub">Spin</span>
+    </button>
+  </div>
+
+  <div class="actions">
+    <button class="btn main" id="pick" type="button">Just pick for me</button>
+    <button class="btn" id="ask" type="button">Ask me 3 questions</button>
+    <button class="link" id="restore" type="button" hidden></button>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+</main>
+
+<dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-body"></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
