@@ -5,40 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kaon Ta</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#14532f">
+<meta name="theme-color" content="#ffc04a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kaon Ta">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<main>
-  <header>
-    <h1 id="title">What are we eating?</h1>
-    <div class="chips" id="meals" role="group" aria-label="Meal"></div>
-    <div class="chips quiet" id="cuisines" role="group" aria-label="Cuisine"></div>
-  </header>
+<div class="ground" id="ground" aria-hidden="true"></div>
 
-  <div class="plate">
-    <svg class="pointer" viewBox="0 0 40 46" aria-hidden="true"><path d="M20 45 3 14a18 18 0 1 1 34 0Z"/></svg>
-    <button id="wheel" type="button" aria-label="Spin the wheel">
-      <svg viewBox="-160 -160 320 320" aria-hidden="true"><g id="disc"></g></svg>
-      <span class="hub">Spin</span>
-    </button>
+<main id="home">
+  <div class="filters">
+    <p class="brand"><b>Kaon Ta</b> Let’s eat</p>
+    <div class="tabs" id="meals" role="group" aria-label="Meal"></div>
+    <div class="tabs cuisines" id="cuisines" role="group" aria-label="Cuisine"></div>
+  </div>
+
+  <div class="sign" id="sign">
+    <h1 id="title" class="poster"></h1>
+    <div id="ticker" class="poster" aria-hidden="true"></div>
+  </div>
+
+  <div class="table" id="table">
+    <div class="susan" id="susan">
+      <div class="susan-shadow"></div>
+      <div class="turn" id="tray"></div>
+      <div class="lacquer"></div>
+      <div class="dish-shadows"><div class="turn" id="shadows"></div></div>
+      <div class="turn" id="dishes"></div>
+      <button id="wheel" type="button" aria-label="Spin the wheel"><span class="dome"><span>Spin</span></span></button>
+      <div class="pointer-arm" aria-hidden="true">
+        <svg id="pointer" viewBox="-22 -10 44 86">
+          <path d="M-13 9C-15 30 -5 52 3 70C10 50 16 30 13 9Z" fill="#8f1a12"/>
+          <path d="M-13 7C-15 28 -5 50 2 67C9 48 15 28 13 7Z" fill="#ef3f27"/>
+          <path d="M-7 13C-8 26 -4 38 0 49" fill="none" stroke="#ffb7a4" stroke-width="3.6" stroke-linecap="round"/>
+          <path d="M-15 11C-16 0 -8 -4 0 -4C8 -4 16 0 15 11C11 7 8 13 5 9C2 14 -2 14 -5 9C-8 13 -11 7 -15 11Z" fill="#3c8f3f"/>
+          <circle cy="0" r="4" fill="#23683a"/>
+        </svg>
+      </div>
+    </div>
   </div>
 
   <div class="actions">
-    <button class="btn main" id="pick" type="button">Just pick for me</button>
-    <button class="btn" id="ask" type="button">Ask me 3 questions</button>
-    <button class="link" id="restore" type="button" hidden></button>
+    <button class="btn" id="pick" type="button">Just pick for me</button>
+    <button class="btn" id="ask" type="button">Ask me questions</button>
+    <button class="btn plain" id="restore" type="button" hidden></button>
   </div>
   <p id="problem" role="alert" hidden></p>
 </main>
 
 <dialog id="sheet" aria-labelledby="sheet-title"><div id="sheet-body"></div></dialog>
+<script src="art.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

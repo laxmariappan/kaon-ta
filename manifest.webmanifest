@@ -1,12 +1,12 @@
 {
   "name": "Kaon Ta",
   "short_name": "Kaon Ta",
-  "description": "Spin the wheel and decide what to eat.",
+  "description": "Spin the table and decide what to eat.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#14532f",
-  "theme_color": "#14532f",
+  "background_color": "#ffc04a",
+  "theme_color": "#ffc04a",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
